@@ -1,8 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Clinic Tokens</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Tokens</title>
+  <style>
+    body { font: 1rem system-ui, sans-serif; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
+    form { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
+    label { display: grid; gap: .25rem; }
+    input, button { font: inherit; padding: .4rem .6rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #ccc; overflow-wrap: anywhere; }
+    #storage-error { color: #a42020; }
+  </style>
+</head>
 <body>
   <h1>Clinic Tokens</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <form id="booking-form">
+    <label>Patient name <input id="patient-name" name="name" required></label>
+    <label>Phone number <input id="patient-phone" name="phone" type="tel" required></label>
+    <button type="submit">Book token</button>
+  </form>
+  <p id="feedback" role="status"></p>
+  <p id="storage-error" role="alert" hidden></p>
+  <h2>Queue</h2>
+  <button id="call-next" type="button">Call next</button>
+  <table>
+    <thead>
+      <tr><th scope="col">Token</th><th scope="col">Name</th><th scope="col">Phone</th><th scope="col">Status</th><th scope="col">Action</th></tr>
+    </thead>
+    <tbody id="token-list"></tbody>
+  </table>
+  <p id="empty-queue">No tokens booked yet.</p>
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
