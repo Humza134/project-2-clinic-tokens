@@ -7,4 +7,4 @@
 - [x] Task 5 (R1–R6). Connect the form, list, actions, and feedback. Book, cancel, and call through the page. Verify all three statuses appear and refusals show a clear message.
 - [x] Task 6 (R1, R4, R7). Save and reload all token records. Refresh with the highest token cancelled and verify statuses and continued numbering. Check basic read and write error messages.
 - [x] Task 7 (R1–R7). Run T1–T8 together and complete the checks in plan.md. Verify that all supplied tests pass.
-- [ ] Task 8 (R8, R6). Enforce the 50-character limit in book after trimming the name. Add T9 and T10 to check acceptance at 50, refusal at 51 with a clear error, an unchanged queue, and no skipped token number. Run T1–T10 and verify the booking form shows the refusal message.
+- [x] Task 8 (R8, R6). Enforce the 50-character limit in book after trimming the name. Add T9 and T10 to check acceptance at 50, refusal at 51 with a clear error, an unchanged queue, and no skipped token number. Run T1–T10 and verify the booking form shows the refusal message.

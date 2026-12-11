@@ -12,6 +12,9 @@ function createClinic({ limit = 20, tokens: savedTokens = [] } = {}) {
 
     if (!name) return { ok: false, error: "Patient name is required." };
     if (!phone) return { ok: false, error: "Phone number is required." };
+    if ([...name].length > 50) {
+      return { ok: false, error: "Patient name must be 50 characters or fewer." };
+    }
 
     const normalizedPhone = normalizeClinicPhone(phone);
     const duplicate = tokens.some(record =>
