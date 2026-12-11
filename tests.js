@@ -28,5 +28,20 @@ test("T8 (R6) Nobody waiting gives a clear message", () => {
   refused(clinic(0).callNext());
 });
 
-// MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+test("T9 (R8) A name of 50 characters after trimming is accepted", () => {
+  const c = clinic(0);
+  const name = "A".repeat(50);
+  accepted(c.book({ ...p(1), name: " " + name + " " }), "Booking with a 50-character name");
+  equal(c.getTokens()[0].name, name, "Stored name");
+});
+
+test("T10 (R8) A 51-character name leaves the queue and next token unchanged", () => {
+  const c = clinic(1);
+  const before = JSON.stringify(c.getTokens());
+  refused(c.book({ ...p(2), name: "B".repeat(51) }), "Booking with a 51-character name");
+  equal(JSON.stringify(c.getTokens()), before, "Queue after refusal");
+
+  const next = c.book(p(2));
+  accepted(next, "Next valid booking");
+  equal(next.token, 2, "Next token");
+});

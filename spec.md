@@ -17,9 +17,11 @@ Help small-clinic staff manage a one-day patient queue so patients know whose tu
 - R5. Call the lowest-numbered waiting token and mark it called.
 - R6. Show a clear message for refused actions or an empty queue. Leave the queue and numbering unchanged.
 - R7. Save all token records in localStorage and reload them on refresh. Show a basic error message if saving or loading fails.
+- R8. A patient's name must not exceed 50 characters after trimming leading and trailing whitespace. Exactly 50 characters are allowed. Refuse longer names with a clear error message, leaving the queue and next token number unchanged.
 
 ## Edge cases
 - Refuse an empty or whitespace-only name or phone without consuming a token number (R1, R6).
+- Accept a name of exactly 50 characters after trimming when the booking meets the other rules. Refuse a name of 51 characters after trimming. The next valid booking receives the unused number (R6, R8).
 - Refuse a differently formatted version of a phone that already has a waiting token (R2, R6).
 - Refuse bookings at capacity. After cancelling a waiting token, assign the next unused number (R1, R3, R4, R6).
 - Refuse cancellation of an unknown, called, or already cancelled token (R4, R6).
@@ -32,3 +34,4 @@ Help small-clinic staff manage a one-day patient queue so patients know whose tu
 
 ## Change log
 - Version 1. Initial specification with agreed phone matching, edge cases, one-day scope, and basic storage error messages.
+- Version 2. Added R8 to limit trimmed patient names to 50 characters and preserve the queue and numbering when a longer name is refused.

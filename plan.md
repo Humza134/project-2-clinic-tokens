@@ -13,6 +13,7 @@ Save the full list as JSON in localStorage. Each record contains a numeric token
 ## Functions
 - createClinic accepts optional saved tokens and a limit that defaults to 20 (R1, R3, R7).
 - book checks required fields, compares normalized phones for waiting records, checks capacity, and issues the next number when accepted (R1–R3, R6).
+- In book, trim the name before checking its length. Accept exactly 50 characters when the other booking checks pass. For a longer name, return a clear error before adding a record or advancing the token number. The UI displays the refusal through its existing feedback and saves only accepted changes (R6–R8).
 - cancel marks a waiting token cancelled, preserving its record and number (R3, R4, R6).
 - callNext marks the lowest waiting token called or returns an empty-queue message (R5, R6).
 - getTokens supplies the full list for display and saving (R4, R7).
@@ -20,6 +21,7 @@ Save the full list as JSON in localStorage. Each record contains a numeric token
 
 ## How we will test
 - Run T1–T8 in tests.html and keep the original tests intact.
+- Add T9 for a fictional name with 50 characters plus surrounding whitespace. Verify that it books successfully and the saved name is trimmed. Add T10 for a name with 51 characters after trimming. Verify a clear length error, an unchanged queue, and the next valid booking receiving the unused number (R8).
 - Use fictional names and phones to check blank fields, equivalent Pakistani phone formats, and rebooking after a call or cancellation when capacity allows.
 - Check that called tokens count toward capacity, cancelled tokens free a slot, and invalid cancellation and an empty call leave the queue unchanged.
 - In the page, book three tokens, cancel token 3, call token 1, and refresh. Verify that tokens 1, 2, and 3 retain their statuses and the next booking gets token 4.
